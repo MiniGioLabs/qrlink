@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" class="bg-zinc-950 text-zinc-100">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>qrlink — instant QR codes</title>
+    <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#4F46E5',
+                        'brand-dark': '#3730A3',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen flex flex-col items-center px-4 py-8">
+    <div class="w-full max-w-lg mx-auto">
+
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <h1 class="text-3xl font-bold tracking-tight">
+                <span class="text-indigo-400">qr</span><span class="text-zinc-100">link</span>
+            </h1>
+            <p class="text-zinc-500 text-sm mt-1">instant QR codes · scan tracking · no accounts</p>
+        </header>
+
+        <!-- Input form -->
+        <form hx-post="/create" hx-target="#result" hx-swap="innerHTML"
+              class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
+            <label class="block text-sm text-zinc-400 mb-2">Paste a URL</label>
+            <div class="flex gap-2">
+                <input type="url" name="url" required autofocus
+                       placeholder="https://example.com"
+                       class="flex-1 min-w-0 bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-3 text-zinc-100 placeholder-zinc-600 text-sm focus:outline-none focus:border-indigo-500 transition">
+                <button type="submit"
+                        class="shrink-0 bg-indigo-600 hover:bg-indigo-500 text-white font-medium px-5 py-3 rounded-xl text-sm transition">
+                    Generate
+                </button>
+            </div>
+            <div id="result"></div>
+        </form>
+
+        <!-- Features -->
+        <div class="mt-10 grid grid-cols-3 gap-3">
+            <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-3 text-center">
+                <div class="text-xl mb-1">⚡</div>
+                <p class="text-zinc-500 text-xs">Instant QR</p>
+            </div>
+            <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-3 text-center">
+                <div class="text-xl mb-1">📊</div>
+                <p class="text-zinc-500 text-xs">Scan stats</p>
+            </div>
+            <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-3 text-center">
+                <div class="text-xl mb-1">🔒</div>
+                <p class="text-zinc-500 text-xs">No accounts</p>
+            </div>
+        </div>
+
+        <footer class="mt-12 text-center text-zinc-700 text-xs">
+            Built by <a href="https://github.com/MiniGioLabs" class="text-zinc-600 hover:text-zinc-400 transition">MiniGioLabs</a>
+        </footer>
+    </div>
+</body>
+</html>
